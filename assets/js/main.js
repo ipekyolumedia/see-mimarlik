@@ -5,7 +5,8 @@
   var doc = document.documentElement;
 
   /* açılış */
-  function ready() { requestAnimationFrame(function () { doc.classList.add("is-ready"); }); }
+  function ready() { setTimeout(function () { doc.classList.add("is-ready"); }, 40); }
+  setTimeout(ready, 2500); /* yazı tipi gecikirse yine de aç */
   if (document.fonts && document.fonts.ready) { Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]).then(ready); }
   else { window.addEventListener("load", ready); }
 
